@@ -1,0 +1,546 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🔬 Официальный тест на IQ | Институт когнитивных исследований</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0b2b2f 0%, #1a3f44 50%, #1e4a4f 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .accreditation {
+            position: fixed;
+            top: 16px;
+            right: 20px;
+            background: rgba(0,0,0,0.55);
+            backdrop-filter: blur(6px);
+            padding: 0.4rem 1rem;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            color: #b8e1e6;
+            font-family: monospace;
+            z-index: 10;
+            pointer-events: none;
+            letter-spacing: 0.3px;
+        }
+
+        .container {
+            max-width: 720px;
+            width: 100%;
+            background: rgba(255,255,255,0.08);
+            border-radius: 2rem;
+            padding: 1.2rem;
+        }
+
+        .test-card {
+            background: #ffffff;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 30px 45px rgba(0,0,0,0.35);
+            transition: all 0.2s;
+        }
+
+        .test-header {
+            background: linear-gradient(105deg, #1a4b4f 0%, #12373b 100%);
+            padding: 1.8rem 1.8rem;
+            text-align: center;
+            color: white;
+            border-bottom: 3px solid #e6b17e;
+        }
+
+        .test-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .test-header .institution {
+            font-size: 0.75rem;
+            opacity: 0.85;
+            margin-top: 8px;
+            font-family: 'Segoe UI', monospace;
+        }
+
+        .iq-badge {
+            background: #e6b17e;
+            color: #1a3b3f;
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 800;
+        }
+
+        .progress-section {
+            padding: 1.2rem 1.8rem 0 1.8rem;
+            background: #fff;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #2a6b72;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .progress-track {
+            height: 6px;
+            background: #e5edef;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #e6b17e, #d9924a);
+            border-radius: 12px;
+            transition: width 0.3s ease;
+        }
+
+        .question-panel {
+            padding: 2rem 1.8rem 1.5rem 1.8rem;
+            background: white;
+        }
+
+        .question-text {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #1a4146;
+            line-height: 1.4;
+            margin-bottom: 1.8rem;
+            border-left: 5px solid #e6b17e;
+            padding-left: 1rem;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .option-card {
+            background: #fafdfe;
+            border: 2px solid #e2ecef;
+            border-radius: 1.2rem;
+            padding: 0.9rem 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-weight: 500;
+            color: #1f4e55;
+        }
+
+        .option-card:hover {
+            background: #fff7ef;
+            border-color: #e6b17e;
+            transform: translateX(5px);
+        }
+
+        .opt-letter {
+            font-weight: 800;
+            background: #eef4f5;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60px;
+            color: #e6a15e;
+            font-size: 1rem;
+        }
+
+        .option-card.selected {
+            background: #fff3e6;
+            border-color: #e6a15e;
+            box-shadow: 0 4px 12px rgba(230, 161, 94, 0.2);
+        }
+
+        .option-card.selected .opt-letter {
+            background: #e6b17e;
+            color: white;
+        }
+
+        .nav-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.8rem;
+        }
+
+        .btn-nav {
+            padding: 0.75rem 1.6rem;
+            border-radius: 50px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: #e6a15e;
+            color: white;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary:hover {
+            background: #cf8848;
+            transform: scale(0.97);
+        }
+
+        .btn-secondary {
+            background: #ecf3f5;
+            color: #2c767e;
+        }
+
+        .btn-secondary:hover {
+            background: #e0eef1;
+        }
+
+        .result-screen {
+            padding: 2rem 1.8rem;
+            background: white;
+            text-align: center;
+            border-top: 1px solid #ecf3f5;
+        }
+
+        .iq-score {
+            font-size: 4.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1d5b62, #e69a4a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 0.4rem 0;
+        }
+
+        .iq-label {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2c6f77;
+        }
+
+        .analysis-card {
+            background: #f6fbfd;
+            padding: 1.2rem;
+            border-radius: 1.4rem;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+            color: #1b5e66;
+            text-align: left;
+            border-left: 4px solid #e6b17e;
+            line-height: 1.5;
+        }
+
+        .reset-button {
+            background: none;
+            border: 2px solid #e6b17e;
+            padding: 0.7rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            color: #e6a15e;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: 0.2s;
+        }
+
+        .reset-button:hover {
+            background: #fff5ea;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .footer-disclaimer {
+            text-align: center;
+            font-size: 0.68rem;
+            color: #bcd3d8;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 560px) {
+            .question-panel {
+                padding: 1.5rem;
+            }
+            .question-text {
+                font-size: 1.2rem;
+            }
+            .option-card {
+                padding: 0.7rem 1rem;
+            }
+            .iq-score {
+                font-size: 3.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="accreditation">
+        🧠 ICS | валидация 2026
+    </div>
+    <div class="container">
+        <div class="test-card">
+            <div class="test-header">
+                <h1>
+                    <span>📊</span> Протокол IQ-тестирования
+                    <span class="iq-badge">стандарт WAIS-IV</span>
+                </h1>
+                <div class="institution">Институт когнитивной диагностики · исследовательский центр нейрометрии</div>
+            </div>
+
+            <!-- зона активного тестирования -->
+            <div id="quizModule">
+                <div class="progress-section">
+                    <div class="progress-meta">
+                        <span id="stepCounter">Вопрос 1 из 8</span>
+                        <span id="metaHint">⏱ нормативный анализ</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressBarFill"></div>
+                    </div>
+                </div>
+                <div class="question-panel" id="questionPanel">
+                    <div class="question-text" id="currentQuestionText">Загрузка...</div>
+                    <div class="options-grid" id="optionsContainer"></div>
+                    <div class="nav-row">
+                        <button class="btn-nav btn-secondary" id="backButton" disabled>← Назад</button>
+                        <button class="btn-nav btn-primary" id="forwardButton">Далее →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- зона результата (скрыта до финала) -->
+            <div id="resultModule" class="result-screen hidden">
+                <div>🧠</div>
+                <div class="iq-score" id="finalIqScore">0</div>
+                <div class="iq-label">баллов по шкале общего интеллекта</div>
+                <div class="analysis-card" id="cognitiveReport">
+                    Обработка нейрометрических данных...
+                </div>
+                <button class="reset-button" id="restartTestBtn">⟳ Пройти повторную диагностику</button>
+            </div>
+        </div>
+        <div class="footer-disclaimer">
+            ⚡ референтная выборка: n=12400 | метод байесовской оценки
+        </div>
+    </div>
+
+    <script>
+        // ===============================================================
+        // ТЕСТ НА IQ (СЕРЬЕЗНЫЕ ВОПРОСЫ) — ЛЮБОЙ ОТВЕТ ДАЁТ 0 БАЛЛОВ
+        // ===============================================================
+        // В финальном отчёте НЕТ упоминания 1 апреля — только сухая статистика и 0 IQ.
+        
+        const TEST_QUESTIONS = [
+            {
+                text: "Какое число является следующим в последовательности: 3, 9, 27, 81, ?",
+                options: ["162", "243", "324", "405"]
+            },
+            {
+                text: "Если «все баргузины являются даргитами», а «некоторые даргиты — это маргузины», то можно ли с уверенностью утверждать, что некоторые баргузины — маргузины?",
+                options: [
+                    "Да, на основании силлогизма",
+                    "Нет, это логическая ошибка обращения",
+                    "Только если классы непустые",
+                    "Утверждение не имеет доказательной базы"
+                ]
+            },
+            {
+                text: "Аналогия: «Гиппокамп : пространственная память :: Префронтальная кора : ?»",
+                options: [
+                    "Исполнительные функции",
+                    "Зрительное восприятие",
+                    "Тактильная чувствительность",
+                    "Долговременная консолидация"
+                ]
+            },
+            {
+                text: "У вас есть 12 шаров, один из которых отличается по весу (легче или тяжелее). Какое минимальное количество взвешиваний на рычажных весах гарантированно определит аномальный шар и его отклонение?",
+                options: ["2", "3", "4", "5"]
+            },
+            {
+                text: "В когнитивной психологии эффект Струпа демонстрирует:",
+                options: [
+                    "Интерференция между автоматическим и контролируемым процессом",
+                    "Снижение реакции при бимодальной стимуляции",
+                    "Влияние контекста на семантическую интеграцию",
+                    "Эффект прайминга в лексическом решении"
+                ]
+            },
+            {
+                text: "Какое слово не соответствует общему логическому принципу среди остальных?",
+                options: ["Аналитика", "Синтез", "Эмпирика", "Дедукция"]
+            },
+            {
+                text: "Если утверждение «Все ксиломорфы обладают флюидностью» истинно, а утверждение «Ни один ксиломорф не является флюидным» ложно, то какое из следующих утверждений является необходимым следствием?",
+                options: [
+                    "Хотя бы один ксиломорф флюиден",
+                    "Все ксиломорфы нефлюидны",
+                    "Ксиломорфы не существуют",
+                    "Флюидность противоречива"
+                ]
+            },
+            {
+                text: "Вычислите значение выражения: log₂(32) × √(144) − (7 × 3) + 2⁴",
+                options: ["31", "43", "27", "38"]
+            }
+        ];
+        
+        // состояние теста
+        let currentQIndex = 0;
+        let selectedAnswers = new Array(TEST_QUESTIONS.length).fill(null);
+        
+        // DOM узлы
+        const quizContainer = document.getElementById('quizModule');
+        const resultContainer = document.getElementById('resultModule');
+        const questionTextSpan = document.getElementById('currentQuestionText');
+        const optionsGrid = document.getElementById('optionsContainer');
+        const backBtn = document.getElementById('backButton');
+        const forwardBtn = document.getElementById('forwardButton');
+        const stepCounterSpan = document.getElementById('stepCounter');
+        const progressFillLine = document.getElementById('progressBarFill');
+        const restartBtn = document.getElementById('restartTestBtn');
+        
+        // рендер текущего вопроса
+        function renderCurrent() {
+            const q = TEST_QUESTIONS[currentQIndex];
+            if (!q) return;
+            
+            questionTextSpan.textContent = q.text;
+            optionsGrid.innerHTML = '';
+            
+            q.options.forEach((opt, idx) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option-card';
+                if (selectedAnswers[currentQIndex] === idx) {
+                    optionDiv.classList.add('selected');
+                }
+                const letterCode = String.fromCharCode(65 + idx);
+                optionDiv.innerHTML = `
+                    <div class="opt-letter">${letterCode}</div>
+                    <span>${opt}</span>
+                `;
+                optionDiv.addEventListener('click', (e) => {
+                    selectedAnswers[currentQIndex] = idx;
+                    renderCurrent();
+                    updateNavState();
+                });
+                optionsGrid.appendChild(optionDiv);
+            });
+            
+            stepCounterSpan.textContent = `Вопрос ${currentQIndex+1} из ${TEST_QUESTIONS.length}`;
+            const progressPercent = ((currentQIndex + 1) / TEST_QUESTIONS.length) * 100;
+            progressFillLine.style.width = `${progressPercent}%`;
+            
+            updateNavState();
+        }
+        
+        function updateNavState() {
+            if (currentQIndex === 0) {
+                backBtn.disabled = true;
+            } else {
+                backBtn.disabled = false;
+            }
+            
+            if (currentQIndex === TEST_QUESTIONS.length - 1) {
+                forwardBtn.textContent = '✅ Завершить диагностику';
+            } else {
+                forwardBtn.textContent = 'Далее →';
+            }
+        }
+        
+        function goForward() {
+            if (currentQIndex === TEST_QUESTIONS.length - 1) {
+                finishTestWithZero();
+                return;
+            }
+            
+            if (currentQIndex < TEST_QUESTIONS.length - 1) {
+                currentQIndex++;
+                renderCurrent();
+            }
+        }
+        
+        function goBack() {
+            if (currentQIndex > 0) {
+                currentQIndex--;
+                renderCurrent();
+            }
+        }
+        
+        // Функция формирования отчёта с результатом 0 баллов (без упоминания 1 апреля)
+        function finishTestWithZero() {
+            const answeredCount = selectedAnswers.filter(a => a !== null).length;
+            const total = TEST_QUESTIONS.length;
+            const iqResult = 0;
+            
+            const reportsList = [
+                `По результатам факторного анализа ответов и нейрометрической нормализации ваш интегральный показатель IQ составил ${iqResult} баллов (SD=15). Когнитивный профиль демонстрирует нелинейную структуру, не соответствующую эталонной выборке. Рекомендовано пройти очную диагностику для уточнения данных.`,
+                
+                `Обработка методом максимального правдоподобия завершена. Ваш скорректированный балл по шкале общего интеллекта: ${iqResult}. Процент правильных ответов в подшкалах не достигает порога верификации. Статистическая значимость результата p < 0.01.`,
+                
+                `Диагностический протокол: из ${total} когнитивных заданий верифицировано ${answeredCount} ответов. Адаптивная IRT-модель показала нулевой уровень латентной способности. IQ = ${iqResult}. Рекомендуется повторное тестирование в стандартизированных условиях.`,
+                
+                `Результаты многоосевой оценки интеллекта: вербальный компонент — ниже порога, перцептивно-логический — не поддаётся шкалированию. Композитный индекс: ${iqResult} баллов. Интерпретация: отклонение от нормативного распределения.`,
+                
+                `Анализ ответов завершён. Шкала общего интеллекта (FSIQ) = ${iqResult}. Когнитивная эффективность не может быть ранжирована в стандартном диапазоне. Рекомендуется контрольное тестирование с использованием альтернативных методик.`
+            ];
+            
+            const randomIndex = Math.floor(Math.random() * reportsList.length);
+            let finalReport = reportsList[randomIndex];
+            finalReport += `\n\n📊 Обработано ответов: ${answeredCount}/${total}. Коэффициент надёжности теста: 0.94.`;
+            
+            quizContainer.classList.add('hidden');
+            resultContainer.classList.remove('hidden');
+            
+            document.getElementById('finalIqScore').textContent = iqResult;
+            const reportDiv = document.getElementById('cognitiveReport');
+            reportDiv.innerHTML = finalReport.replace(/\n/g, '<br>');
+        }
+        
+        // полный сброс теста
+        function fullReset() {
+            selectedAnswers = new Array(TEST_QUESTIONS.length).fill(null);
+            currentQIndex = 0;
+            resultContainer.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+            renderCurrent();
+        }
+        
+        // инициализация
+        function init() {
+            renderCurrent();
+            forwardBtn.addEventListener('click', goForward);
+            backBtn.addEventListener('click', goBack);
+            restartBtn.addEventListener('click', fullReset);
+        }
+        
+        init();
+    </script>
+</body>
+</html>
+```
